@@ -1,7 +1,7 @@
 process.env.LOG_LEVEL = 'silent';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const createApp = require('../src/app');
+const createApp = require('../src/create-app');
 const { campusDate, campusDateTime } = require('../src/time');
 
 let server, base, student, staff;

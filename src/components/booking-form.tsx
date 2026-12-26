@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { validateBookingForm, type BookingFormErrors } from '@/lib/booking-form';
 import { campusToday } from '@/lib/campus-time';
 import { useCreateBooking } from '@/lib/use-bookings';
+import { useHydrated } from '@/lib/use-hydrated';
 
 export type RoomOption = { id: string; name: string; building: string };
 
@@ -27,6 +28,7 @@ function Field({ name, label, error, children }: FieldProps) {
 
 export function BookingForm({ rooms, initialRoomId = '' }: { rooms: RoomOption[]; initialRoomId?: string }) {
   const createBooking = useCreateBooking();
+  const hydrated = useHydrated();
   const [errors, setErrors] = useState<BookingFormErrors>({});
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -76,7 +78,8 @@ export function BookingForm({ rooms, initialRoomId = '' }: { rooms: RoomOption[]
       <Field name="purpose" label="Purpose" error={errors.purpose}>
         {(props) => <input {...props} type="text" maxLength={120} autoComplete="off" />}
       </Field>
-      <button type="submit" disabled={createBooking.isPending} className="btn w-full">
+      {/* Before hydration the browser would submit the form itself and lose the booking. */}
+      <button type="submit" disabled={!hydrated || createBooking.isPending} className="btn w-full">
         {createBooking.isPending ? 'Booking…' : 'Book room'}
       </button>
     </form>

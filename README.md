@@ -4,12 +4,16 @@ CSC337 Lab Final. Muhammad Abdullah, FA23-BCS-052.
 
 Variant: 2 mod 4 = **2** (resource: study room, booking: time slot, 409 when slots overlap).
 
+- Live site: https://campus-resource-booking-theta.vercel.app
+- Live health check: https://campus-resource-booking-theta.vercel.app/api/health
+- Live API: https://campus-booking-api.vercel.app/api/v1/resources
+
 | Part | Where |
 |---|---|
 | Next.js 15 frontend (TypeScript, Tailwind CSS, NextAuth, TanStack Query) | project root |
 | Booking API (Express) that implements the exam's API table | `booking-api/` |
 | Rendering strategy per page | `DECISIONS.md` |
-| Test output, logs, health check and page screenshots | `evidence/` |
+| Test output, logs, health check and page screenshots | `evidence/` (live site: `evidence/live/`) |
 
 ## Run locally
 

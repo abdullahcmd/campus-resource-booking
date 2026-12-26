@@ -1,12 +1,13 @@
-const createApp = require('./src/app');
+// Vercel only accepts an entry file that imports express and exports the app.
+const express = require('express');
+const createApp = require('./src/create-app');
 const logger = require('./src/logger');
 
-const app = createApp();
+const port = Number(process.env.PORT) || 4000;
+const server = express();
 
-// Run directly: listen. Imported by a serverless host: only export the app.
-if (require.main === module) {
-  const port = Number(process.env.PORT) || 4000;
-  app.listen(port, () => logger.info({ port }, 'booking API listening'));
-}
+server.disable('x-powered-by');
+server.use(createApp());
+server.listen(port, () => logger.info({ port }, 'booking API listening'));
 
-module.exports = app;
+module.exports = server;

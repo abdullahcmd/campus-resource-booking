@@ -24,6 +24,10 @@ test('student1 logs in, creates a booking and sees it in the list', async ({ pag
   await login(page, 'student1');
   await expect(page).toHaveURL(/\/dashboard/);
 
+  // The server HTML must not allow a submit before React is ready.
+  const html = await (await page.request.get('/dashboard')).text();
+  expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Book room/);
+
   await book(page, 'room-102', '10:00', '11:00', 'E2E group study');
   const row = page.getByRole('list', { name: 'My bookings' }).getByRole('listitem').filter({ hasText: 'E2E group study' });
   await expect(row).toContainText('pending');
