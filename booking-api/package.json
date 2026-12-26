@@ -1,0 +1,22 @@
+{
+  "name": "campus-booking-api",
+  "version": "1.0.0",
+  "description": "Campus Resource Booking Service API, variant 2 (study rooms / bookings)",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  }
+}

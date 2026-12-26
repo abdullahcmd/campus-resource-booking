@@ -1,0 +1,30 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-052" http://localhost:3200/api/health
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+x-correlation-id: exam-FA23-BCS-052
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Sat, 26 Dec 2026 19:35:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":2,"timestamp":"2026-12-26T19:35:57.255Z","dependencies":{"api":"up"}}
+
+$ curl -H "x-correlation-id: exam-FA23-BCS-052" "http://localhost:3200/resources?q=library"
+
+# Next.js server log lines for both requests
+{"level":30,"time":"2026-12-26T19:35:57.250Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-26T19:35:57.253Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","route":"GET /api/health","msg":"handler started"}
+{"level":30,"time":"2026-12-26T19:35:57.255Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","upstream":"GET /resources?page=1&limit=1&q=","status":200,"durationMs":2,"msg":"upstream responded"}
+{"level":30,"time":"2026-12-26T19:35:57.255Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","route":"GET /api/health","dependencies":{"api":"up"},"msg":"health checked"}
+{"level":30,"time":"2026-12-26T19:35:57.255Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","route":"GET /api/health","status":200,"durationMs":2,"msg":"handler completed"}
+{"level":30,"time":"2026-12-26T19:35:57.266Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","method":"GET","path":"/resources","msg":"request received"}
+{"level":30,"time":"2026-12-26T19:35:57.286Z","service":"booking-web","correlationId":"exam-FA23-BCS-052","upstream":"GET /resources?page=1&limit=6&q=library","status":200,"durationMs":11,"msg":"upstream responded"}
+
+# Booking API log lines: the same id was forwarded
+{"level":30,"time":"2026-12-26T19:35:57.255Z","service":"booking-api","correlationId":"exam-FA23-BCS-052","method":"GET","path":"/api/v1/resources","status":200,"durationMs":1,"msg":"api request completed"}
+{"level":30,"time":"2026-12-26T19:35:57.276Z","service":"booking-api","correlationId":"exam-FA23-BCS-052","method":"GET","path":"/api/v1/resources","status":200,"durationMs":1,"msg":"api request completed"}

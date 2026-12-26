@@ -1,0 +1,31 @@
+# API running
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+x-correlation-id: exam-FA23-BCS-052
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Sat, 26 Dec 2026 19:35:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":2,"timestamp":"2026-12-26T19:35:57.255Z","dependencies":{"api":"up"}}
+
+# API stopped
+HTTP/1.1 503 Service Unavailable
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+x-correlation-id: exam-FA23-BCS-052
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Sat, 26 Dec 2026 19:36:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"unavailable","uptime":13,"timestamp":"2026-12-26T19:36:08.310Z","dependencies":{"api":"down"}}
